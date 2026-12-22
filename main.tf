@@ -131,6 +131,8 @@ resource "aws_lb" "mp_ecs_service_alb" {
   desync_mitigation_mode = var.alb_desync_mitigation_mode
   idle_timeout           = var.alb_idle_timeout
 
+  drop_invalid_header_fields = var.alb_drop_invalid_header_fields
+
   access_logs {
     enabled = var.alb_access_logs_enable
     bucket  = var.alb_access_logs_bucket
@@ -146,7 +148,7 @@ resource "aws_lb_listener" "mp_ecs_service_alb_prod_listener" {
   load_balancer_arn = aws_lb.mp_ecs_service_alb[0].arn
   port              = var.alb_prod_listener_port
   protocol          = "HTTPS"
-  ssl_policy        = "ELBSecurityPolicy-2016-08"
+  ssl_policy        = var.alb_ssl_policy
   tags              = {}
   tags_all          = {}
   default_action {
