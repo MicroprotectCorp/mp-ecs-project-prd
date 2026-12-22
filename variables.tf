@@ -63,6 +63,17 @@ variable "alb_idle_timeout" {
   default = 60
 }
 
+# 기존 서비스가 다음 apply 때 바뀌지 않게 기본값은 지금 값 그대로 둔다. 서비스마다 지정해서 올린다(INFRA-9700).
+variable "alb_ssl_policy" {
+  type    = string
+  default = "ELBSecurityPolicy-2016-08"
+}
+
+variable "alb_drop_invalid_header_fields" {
+  type    = bool
+  default = false
+}
+
 variable "alb_short_name" {
   default = ""
 }
